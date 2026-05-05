@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trening Pro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#09090b">
+<title>Trening Pro</title>
+<link rel="manifest" id="pwa-manifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;--s1:#111113;--s2:#18181b;--s3:#222227;--s4:#2c2c33;
+  --brd:rgba(255,255,255,0.06);--brd2:rgba(255,255,255,0.1);--brd3:rgba(255,255,255,0.16);
+  --txt:#f4f4f5;--m1:#52525b;--m2:#71717a;--m3:#a1a1aa;
+  --ac:#e8ff47;--ac2:rgba(232,255,71,0.14);--ac3:rgba(232,255,71,0.07);
+  --or:#ff8c47;--or2:rgba(255,140,71,0.14);
+  --gr:#3dffa0;--gr2:rgba(61,255,160,0.11);
+  --bl:#47b4ff;--bl2:rgba(71,180,255,0.11);
+  --pu:#b87fff;--pu2:rgba(184,127,255,0.11);
+  --pk:#ff6b9e;--pk2:rgba(255,107,158,0.11);
+  --rd:#ff5c5c;--rd2:rgba(255,92,92,0.11);
+  --am:#ffb84d;--am2:rgba(255,184,77,0.11);
+  --te:#2dd4bf;--te2:rgba(45,212,191,0.11);
+  --nav:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;height:100%}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--txt);min-height:100%;overscroll-behavior:none;padding-bottom:var(--nav)}
+
+/* ── HEADER ── */
+.hdr{position:sticky;top:0;z-index:30;background:rgba(9,9,11,.93);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--brd);padding:.7rem 1.1rem}
+.hdr-r1{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.brand span{color:var(--ac)}
+.hdr-mid{display:flex;align-items:center;gap:.5rem}
+.ses-tmr{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--m3);letter-spacing:.04em}
+.ses-tmr.on{color:var(--ac)}
+.hbtns{display:flex;gap:.35rem}
+.hb{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:7px;cursor:pointer;border:none;transition:opacity .1s,transform .08s}
+.hb:active{opacity:.7;transform:scale(.94)}
+.hb-rst{background:var(--s3);color:var(--m3);border:1px solid var(--brd2)}
+.hb-odmor{background:var(--ac2);color:var(--ac);border:1px solid rgba(232,255,71,.2)}
+.prog-row{display:flex;align-items:center;gap:.6rem}
+.prog-bar{flex:1;height:3px;background:var(--s3);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--ac);border-radius:3px;transition:width .5s}
+.prog-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;color:var(--m2);white-space:nowrap}
+.prog-lbl b{color:var(--ac)}
+
+/* ── PLAN SUB-HEADER ── */
+.plan-subhdr{display:none;background:var(--s1);border-bottom:1px solid var(--brd);padding:.55rem 1rem;align-items:center;gap:.75rem;position:sticky;top:0;z-index:29}
+.plan-subhdr.show{display:flex}
+.back-btn{background:var(--s2);border:1px solid var(--brd2);border-radius:8px;padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--m3);cursor:pointer;flex-shrink:0;transition:all .12s}
+.back-btn:active{background:var(--s3);color:var(--txt)}
+.subhdr-info{flex:1;min-width:0}
+.subhdr-title{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:900;text-transform:uppercase;letter-spacing:.02em;color:var(--txt);margin-bottom:2px}
+.subhdr-prog{display:flex;align-items:center;gap:.5rem}
+.subhdr-bar{flex:1;height:2px;background:var(--s3);border-radius:2px;overflow:hidden}
+.subhdr-fill{height:100%;border-radius:2px;transition:width .4s}
+.subhdr-pct{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;color:var(--m2)}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(9,9,11,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--brd);display:flex;padding-bottom:env(safe-area-inset-bottom);height:var(--nav)}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;cursor:pointer;color:var(--m1);transition:color .15s;padding:.3rem .5rem}
+.nb.active{color:var(--ac)}
+.nb-ico{font-size:1.2rem;line-height:1}
+.nb-lbl{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.nb-dot{width:4px;height:4px;border-radius:50%;background:var(--ac);opacity:0;transition:opacity .15s;margin-top:1px}
+.nb.active .nb-dot{opacity:1}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── TRAINING PAGE ── */
+.srch-wrap{padding:.6rem 1rem;border-bottom:1px solid var(--brd);background:var(--s1)}
+.srch-inp{width:100%;background:var(--s2);border:1px solid var(--brd2);border-radius:10px;padding:.55rem .85rem;font-family:'Barlow',sans-serif;font-size:14px;color:var(--txt)}
+.srch-inp::placeholder{color:var(--m2)}
+.srch-inp:focus{outline:none;border-color:rgba(232,255,71,.3)}
+.srch-res{background:var(--s1);border-bottom:1px solid var(--brd)}
+.sr-sec{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--m1);padding:.5rem 1rem .2rem}
+.sr-item{padding:.5rem 1rem;border-bottom:1px solid var(--brd);cursor:pointer;display:flex;align-items:center;gap:.6rem;transition:background .1s}
+.sr-item:active{background:var(--s2)}
+.sri-name{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;flex:1}
+.sri-m{font-size:11px;color:var(--m2)}
+.sr-empty{padding:1.5rem;text-align:center;font-size:13px;color:var(--m2)}
+.bp-strip{display:flex;overflow-x:auto;scrollbar-width:none;padding:.55rem .85rem;gap:.3rem;background:var(--s1);border-bottom:1px solid var(--brd)}
+.bp-strip::-webkit-scrollbar{display:none}
+.bpt{flex-shrink:0;padding:4px 11px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:1px solid var(--brd);background:var(--s2);color:var(--m2);transition:all .12s;white-space:nowrap}
+.bpt.active{background:var(--s3);color:var(--txt);border-color:var(--brd3)}
+.bpt .pp{font-size:9px;margin-left:2px}
+.flt-strip{display:flex;gap:.3rem;padding:.45rem .85rem;border-bottom:1px solid var(--brd);align-items:center;flex-wrap:wrap}
+.fc{padding:3px 10px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid transparent;transition:all .12s}
+.fc-all{background:var(--s2);color:var(--m2);border-color:var(--brd)}
+.fc-all.active{background:var(--s3);color:var(--txt);border-color:var(--brd2)}
+.fc-buc{background:var(--or2);color:var(--or)}
+.fc-buc.active{border-color:var(--or)}
+.fc-kal{background:var(--gr2);color:var(--gr)}
+.fc-kal.active{border-color:var(--gr)}
+.rd-wrap{display:flex;align-items:center;gap:.3rem;margin-left:auto}
+.rd-lbl{font-size:10px;color:var(--m1)}
+.rdc{padding:3px 8px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;cursor:pointer;border:1px solid var(--brd);background:var(--s2);color:var(--m2);transition:all .12s}
+.rdc.active{border-color:var(--ac);color:var(--ac);background:var(--ac3)}
+.sec-bar{padding:.4rem 1rem;font-size:11px;color:var(--m1);border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:.4rem}
+.sec-bar b{color:var(--m3)}
+.sec-done{color:var(--ac);font-weight:600}
+.ex-list{padding:.6rem .85rem 1rem}
+
+/* ── EXERCISE CARD ── */
+.ec{background:var(--s1);border:1px solid var(--brd);border-radius:14px;margin-bottom:.5rem;overflow:hidden;transition:border-color .2s,opacity .25s}
+.ec.hidden{display:none}
+.ec.all-done{opacity:.52;border-color:rgba(232,255,71,.15)}
+.ec.all-done .ec-name{text-decoration:line-through;color:var(--m2)}
+.ec-in{padding:.75rem .9rem}
+.ec-r1{display:flex;align-items:flex-start;gap:.45rem;margin-bottom:.38rem}
+.ec-bar{width:2.5px;border-radius:3px;flex-shrink:0;align-self:stretch;min-height:14px}
+.ec-info{flex:1;min-width:0}
+.ec-nl{display:flex;align-items:flex-start;justify-content:space-between;gap:.35rem;margin-bottom:.22rem}
+.ec-name{font-family:'Barlow Condensed',sans-serif;font-size:.98rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.1;flex:1}
+.ec-diff{display:flex;gap:2px;margin-top:2px}
+.dd{width:5px;height:5px;border-radius:50%;background:var(--s4)}
+.dd.on{background:var(--ac)}
+.ec-tags{display:flex;gap:.28rem;flex-wrap:wrap;align-items:center;margin-bottom:.32rem}
+.etag{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:10px}
+.etag-b{background:var(--or2);color:var(--or)}
+.etag-k{background:var(--gr2);color:var(--gr)}
+.mtag{font-size:11px;color:var(--m1);line-height:1}
+.ec-r2{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.ec-slbl{font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:600;color:var(--m2);letter-spacing:.02em}
+.ec-acts{display:flex;gap:.28rem}
+.ec-ab{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;cursor:pointer;border:none;background:var(--s3);color:var(--m2);font-family:'Barlow Condensed',sans-serif;transition:all .1s}
+.ec-ab:active{background:var(--s4);color:var(--txt)}
+.wt-row{display:flex;align-items:center;gap:.35rem;margin-bottom:.5rem}
+.wt-lbl{font-size:11px;color:var(--m2)}
+.wt-inp{width:60px;background:var(--s2);border:1px solid var(--brd2);border-radius:8px;padding:3px 6px;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;color:var(--txt);text-align:center;-moz-appearance:textfield}
+.wt-inp::-webkit-inner-spin-button{-webkit-appearance:none}
+.wt-inp:focus{outline:none;border-color:rgba(232,255,71,.4);background:var(--s3)}
+.wt-unit{font-size:11px;color:var(--m2)}
+.sets-row{display:flex;gap:.3rem;flex-wrap:wrap}
+.sch{display:flex;align-items:center;justify-content:center;min-width:50px;height:34px;border-radius:8px;background:var(--s2);border:1px solid var(--brd2);font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--m2);cursor:pointer;user-select:none;transition:background .12s,border-color .12s,color .12s,transform .08s;position:relative;overflow:hidden}
+.sch:active{transform:scale(.92)}
+.sch.done{background:var(--ac2);border-color:rgba(232,255,71,.3);color:var(--ac)}
+.sch.done::after{content:'✓';position:absolute;top:1px;right:3px;font-size:8px;color:var(--ac);opacity:.6}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.17)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+.sch.pop{animation:pop .25s ease}
+.ec-desc{display:none;margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--brd);font-size:13px;line-height:1.65;color:rgba(244,244,245,.5)}
+.ec-desc.open{display:block}
+
+/* body part color bars */
+.bp-grudi   .ec-bar{background:var(--pk)}
+.bp-ledja   .ec-bar{background:var(--bl)}
+.bp-ramena  .ec-bar{background:var(--pu)}
+.bp-biceps  .ec-bar{background:var(--ac)}
+.bp-triceps .ec-bar{background:var(--or)}
+.bp-noge    .ec-bar{background:var(--gr)}
+.bp-abs     .ec-bar{background:var(--rd)}
+.bp-fullbody .ec-bar{background:var(--am)}
+
+/* ── REST SHEET ── */
+.sh-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,0);backdrop-filter:blur(0);pointer-events:none;transition:background .3s,backdrop-filter .3s}
+.sh-bg.open{background:rgba(0,0,0,.65);backdrop-filter:blur(4px);pointer-events:all}
+.rs{position:fixed;bottom:0;left:0;right:0;z-index:61;background:var(--s1);border-top:1px solid var(--brd2);border-radius:22px 22px 0 0;padding:0 1.4rem calc(var(--nav) + .5rem);transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);text-align:center}
+.rs.open{transform:translateY(0)}
+.rs-han{width:36px;height:4px;background:var(--s4);border-radius:4px;margin:.7rem auto}
+.rs-badge{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);background:var(--ac2);border:1px solid rgba(232,255,71,.2);padding:2px 10px;border-radius:20px;margin-bottom:.35rem}
+.rs-ex{font-size:13px;color:var(--m3);margin-bottom:.75rem;line-height:1.4}
+.rs-ring{position:relative;display:inline-block;margin-bottom:.8rem}
+.rs-svg{transform:rotate(-90deg);display:block}
+.rs-trk{fill:none;stroke:var(--s3);stroke-width:9}
+.rs-prg{fill:none;stroke:var(--ac);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.rs-ctr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.rs-num{font-family:'Barlow Condensed',sans-serif;font-size:2.7rem;font-weight:900;color:var(--txt);line-height:1}
+.rs-sub{font-size:10px;color:var(--m1);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.rs-btns{display:flex;gap:.55rem;justify-content:center}
+.rs-adj{background:var(--s2);border:1px solid var(--brd2);border-radius:10px;padding:.55rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.04em;color:var(--m3);cursor:pointer;transition:all .12s}
+.rs-adj:active{background:var(--s3);color:var(--txt);transform:scale(.96)}
+.rs-skip{flex:1;background:var(--s3);border:1px solid var(--brd2);border-radius:10px;padding:.55rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.04em;color:var(--txt);cursor:pointer;transition:all .12s}
+.rs-skip:active{background:var(--s4);transform:scale(.97)}
+
+/* ── PLAN PAGE ── */
+.plan-sel{display:flex;overflow-x:auto;scrollbar-width:none;gap:.4rem;padding:.65rem 1rem;border-bottom:1px solid var(--brd);background:var(--s1)}
+.plan-sel::-webkit-scrollbar{display:none}
+.plc{flex-shrink:0;padding:6px 14px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:1px solid var(--brd2);background:var(--s2);color:var(--m2);transition:all .15s;white-space:nowrap}
+.plc.active{background:var(--s3);color:var(--txt);border-color:var(--brd3)}
+.plan-hero{margin:.75rem 1rem;background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:.9rem 1rem}
+.ph-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.5rem}
+.ph-name{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+.ph-badge{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:var(--ac2);color:var(--ac);border:1px solid rgba(232,255,71,.2);flex-shrink:0}
+.ph-desc{font-size:12px;color:var(--m2);margin-bottom:.65rem}
+.ph-prog{display:flex;align-items:center;gap:.6rem}
+.ph-bar{flex:1;height:5px;background:var(--s3);border-radius:5px;overflow:hidden}
+.ph-fill{height:100%;background:var(--ac);border-radius:5px;transition:width .5s}
+.ph-pct{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;color:var(--ac)}
+.ph-nums{font-size:11px;color:var(--m2)}
+
+/* Day cards */
+.day-cards{padding:.25rem 1rem 1rem}
+.day-card{background:var(--s1);border:1px solid var(--brd);border-radius:14px;margin-bottom:.5rem;overflow:hidden;cursor:pointer;transition:border-color .15s,transform .1s}
+.day-card:active{transform:scale(.99)}
+.day-card.today{border-color:var(--brd3)}
+.day-card.rest-day{opacity:.55;cursor:default}
+.day-card.rest-day:active{transform:none}
+.dc-inner{padding:.75rem .95rem}
+.dc-top{display:flex;align-items:flex-start;gap:.65rem;margin-bottom:.5rem}
+.dc-day-col{display:flex;flex-direction:column;align-items:center;width:38px;flex-shrink:0}
+.dc-abbr{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--m2);line-height:1}
+.dc-num{font-size:10px;color:var(--m1);margin-top:1px}
+.today .dc-abbr{color:var(--ac)}
+.dc-info{flex:1;min-width:0}
+.dc-focus-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem}
+.dc-focus{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.dc-today-badge{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:20px;background:var(--ac2);color:var(--ac);border:1px solid rgba(232,255,71,.2);flex-shrink:0}
+.dc-muscles{display:flex;gap:.28rem;flex-wrap:wrap;margin-bottom:.45rem}
+.mchip{font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:10px}
+.dc-prog-row{display:flex;align-items:center;gap:.5rem}
+.dc-prog-bar{flex:1;height:3px;background:var(--s3);border-radius:3px;overflow:hidden}
+.dc-prog-fill{height:100%;border-radius:3px;transition:width .4s}
+.dc-prog-nums{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;color:var(--m2);white-space:nowrap}
+.dc-prog-nums.done-all{color:var(--ac)}
+.dc-chevron{font-size:.75rem;color:var(--m1);flex-shrink:0;margin-top:2px;align-self:center}
+.rest-label{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--m1)}
+
+/* Plan day detail */
+.plan-day-view{padding:.65rem .85rem 1rem}
+.pd-header{margin-bottom:.6rem;padding:.6rem .85rem;background:var(--s1);border-bottom:1px solid var(--brd)}
+.pd-muscles{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.45rem}
+.pd-prog-row{display:flex;align-items:center;gap:.55rem}
+.pd-prog-bar{flex:1;height:4px;background:var(--s3);border-radius:4px;overflow:hidden}
+.pd-prog-fill{height:100%;border-radius:4px;transition:width .4s}
+.pd-prog-lbl{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--m2)}
+
+/* ── STATS PAGE ── */
+.stats-pg{padding:.85rem 1rem 1rem}
+.sh{background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:.9rem 1rem;margin-bottom:.8rem}
+.sh-ttl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m1);margin-bottom:.65rem}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.sc{background:var(--s2);border-radius:10px;padding:.6rem .75rem}
+.sv{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;color:var(--txt);line-height:1;margin-bottom:2px}
+.sv.ac{color:var(--ac)}
+.sk{font-size:11px;color:var(--m2)}
+.ms-sec{margin-bottom:.8rem}
+.ms-ttl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m1);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.ms-ttl::after{content:'';flex:1;height:1px;background:var(--brd)}
+.ms-row{background:var(--s1);border:1px solid var(--brd);border-radius:9px;padding:.55rem .8rem;margin-bottom:.35rem;display:flex;align-items:center;gap:.65rem}
+.ms-nm{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;width:68px;flex-shrink:0}
+.ms-trk{flex:1;height:4px;background:var(--s3);border-radius:4px;overflow:hidden}
+.ms-fill{height:100%;border-radius:4px;transition:width .5s}
+.ms-pct{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:700;color:var(--m2);width:26px;text-align:right;flex-shrink:0}
+.vol-card{background:var(--s1);border:1px solid var(--brd);border-radius:14px;padding:.85rem 1rem;margin-bottom:.8rem}
+.vc-ttl{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--m1);margin-bottom:.4rem}
+.vc-num{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;color:var(--ac);line-height:1}
+.vc-unit{font-size:11px;color:var(--m2);margin-left:2px}
+.vc-hint{font-size:11px;color:var(--m1);margin-top:.25rem}
+
+/* ── TIMER PAGE ── */
+.tp-wrap{display:flex;flex-direction:column;align-items:center;padding:1.5rem 1.25rem calc(var(--nav)+1rem)}
+.tp-ring{position:relative;margin-bottom:1.2rem}
+.tp-svg{transform:rotate(-90deg);display:block}
+.tp-trk{fill:none;stroke:var(--s3);stroke-width:10}
+.tp-prg{fill:none;stroke:var(--ac);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.tp-ctr{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.tp-num{font-family:'Barlow Condensed',sans-serif;font-size:3.4rem;font-weight:900;color:var(--txt);line-height:1}
+.tp-sub{font-size:11px;color:var(--m1);margin-top:3px;letter-spacing:.06em;text-transform:uppercase}
+.tp-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;width:100%;max-width:300px;margin-bottom:.9rem}
+.tp-p{background:var(--s1);border:1px solid var(--brd2);border-radius:10px;padding:.6rem .4rem;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--txt);cursor:pointer;transition:all .12s;text-align:center}
+.tp-p:active{background:var(--s2);transform:scale(.96)}
+.tp-p.sel{border-color:var(--ac);color:var(--ac);background:var(--ac3)}
+.tp-ctrls{display:flex;gap:.55rem;width:100%;max-width:300px;margin-bottom:.7rem}
+.tp-start{flex:1;padding:.88rem;border-radius:12px;background:var(--ac);color:#09090b;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;border:none;transition:opacity .12s,transform .08s}
+.tp-start:active{opacity:.85;transform:scale(.97)}
+.tp-reset{padding:.88rem 1rem;border-radius:12px;background:var(--s2);color:var(--m2);border:1px solid var(--brd2);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .12s}
+.tp-reset:active{background:var(--s3);transform:scale(.97)}
+.tp-cust{display:flex;gap:.45rem;width:100%;max-width:300px}
+.tp-cust input{flex:1;background:var(--s1);border:1px solid var(--brd2);border-radius:10px;padding:.6rem .8rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:600;color:var(--txt);text-align:center;-moz-appearance:textfield}
+.tp-cust input::-webkit-inner-spin-button{-webkit-appearance:none}
+.tp-cust input:focus{outline:none;border-color:rgba(232,255,71,.4)}
+.tp-cust button{background:var(--s2);border:1px solid var(--brd2);border-radius:10px;padding:.6rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;color:var(--txt);cursor:pointer;white-space:nowrap;transition:all .12s}
+.tp-cust button:active{background:var(--s3)}
+
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+  body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr" id="mainHdr">
+  <div class="hdr-r1">
+    <div class="brand">Trening <span>Pro</span></div>
+    <div class="hdr-mid">
+      <div class="ses-tmr" id="sesTmr">00:00:00</div>
+      <div class="hbtns">
+        <button class="hb hb-odmor" onclick="openRest(null,0,true)">⏱ Odmor</button>
+        <button class="hb hb-rst" onclick="confirmReset()">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+  <div class="prog-row">
+    <div class="prog-bar"><div class="prog-fill" id="hdrFill" style="width:0%"></div></div>
+    <div class="prog-lbl" id="hdrLbl"><b>0</b> / 0 setova</div>
+  </div>
+</header>
+
+<!-- PLAN SUB HEADER -->
+<div class="plan-subhdr" id="planSubHdr">
+  <button class="back-btn" onclick="planBack()">← Nazad</button>
+  <div class="subhdr-info">
+    <div class="subhdr-title" id="subHdrTitle">—</div>
+    <div class="subhdr-prog">
+      <div class="subhdr-bar"><div class="subhdr-fill" id="subHdrFill" style="width:0%"></div></div>
+      <div class="subhdr-pct" id="subHdrPct">0%</div>
+    </div>
+  </div>
+</div>
+
+<!-- REST SHEET -->
+<div class="sh-bg" id="shBg" onclick="skipRest()"></div>
+<div class="rs" id="rsSheet">
+  <div class="rs-han"></div>
+  <div class="rs-badge">Odmor između setova</div>
+  <div class="rs-ex" id="rsEx">—</div>
+  <div class="rs-ring">
+    <svg class="rs-svg" width="164" height="164" viewBox="0 0 164 164">
+      <circle class="rs-trk" cx="82" cy="82" r="70"/>
+      <circle class="rs-prg" id="rsRing" cx="82" cy="82" r="70" stroke-dasharray="440" stroke-dashoffset="0"/>
+    </svg>
+    <div class="rs-ctr">
+      <div class="rs-num" id="rsNum">01:00</div>
+      <div class="rs-sub">ostalo</div>
+    </div>
+  </div>
+  <div class="rs-btns">
+    <button class="rs-adj" onclick="adjRest(-15)">−15s</button>
+    <button class="rs-skip" onclick="skipRest()">Preskoči ▸</button>
+    <button class="rs-adj" onclick="adjRest(+15)">+15s</button>
+  </div>
+</div>
+
+<!-- ══ TRENING PAGE ══ -->
+<div id="pg-trening" class="page active">
+  <div class="srch-wrap">
+    <input class="srch-inp" id="srchInp" type="search" placeholder="🔍  Pretraži sve vežbe..." oninput="doSearch(this.value)">
+  </div>
+  <div id="srchRes" class="srch-res" style="display:none"></div>
+  <div id="trenContent">
+    <div class="bp-strip" id="bpStrip"></div>
+    <div class="flt-strip">
+      <button class="fc fc-all active" onclick="setFlt('sve',this)">Sve</button>
+      <button class="fc fc-buc" onclick="setFlt('bucice',this)">Bučice</button>
+      <button class="fc fc-kal" onclick="setFlt('kali',this)">Kalistenika</button>
+      <div class="rd-wrap">
+        <span class="rd-lbl">Odmor:</span>
+        <button class="rdc" onclick="setRD(45,this)">45s</button>
+        <button class="rdc active" onclick="setRD(60,this)">60s</button>
+        <button class="rdc" onclick="setRD(90,this)">90s</button>
+      </div>
+    </div>
+    <div class="sec-bar" id="secBar"></div>
+    <div class="ex-list" id="exList"></div>
+  </div>
+</div>
+
+<!-- ══ PLAN PAGE ══ -->
+<div id="pg-plan" class="page">
+  <!-- Plan selector -->
+  <div class="plan-sel" id="planSel"></div>
+  <!-- Week view -->
+  <div id="planWeekView">
+    <div id="planHero"></div>
+    <div class="day-cards" id="dayCards"></div>
+  </div>
+  <!-- Day detail view -->
+  <div id="planDayView" style="display:none">
+    <div class="pd-header" id="pdHeader"></div>
+    <div class="plan-day-view" id="pdExList"></div>
+  </div>
+</div>
+
+<!-- ══ STATS PAGE ══ -->
+<div id="pg-statistike" class="page">
+  <div class="stats-pg" id="statsPg"></div>
+</div>
+
+<!-- ══ TIMER PAGE ══ -->
+<div id="pg-tajmer" class="page">
+  <div class="tp-wrap">
+    <div class="tp-ring">
+      <svg class="tp-svg" width="220" height="220" viewBox="0 0 220 220">
+        <circle class="tp-trk" cx="110" cy="110" r="97"/>
+        <circle class="tp-prg" id="tpRing" cx="110" cy="110" r="97" stroke-dasharray="610" stroke-dashoffset="610"/>
+      </svg>
+      <div class="tp-ctr">
+        <div class="tp-num" id="tpNum">00:00</div>
+        <div class="tp-sub" id="tpSub">odaberi trajanje</div>
+      </div>
+    </div>
+    <div class="tp-presets">
+      <button class="tp-p" onclick="tpSet(30,this)">30s</button>
+      <button class="tp-p" onclick="tpSet(45,this)">45s</button>
+      <button class="tp-p" onclick="tpSet(60,this)">1 min</button>
+      <button class="tp-p" onclick="tpSet(90,this)">90s</button>
+      <button class="tp-p" onclick="tpSet(120,this)">2 min</button>
+      <button class="tp-p" onclick="tpSet(180,this)">3 min</button>
+    </div>
+    <div class="tp-ctrls">
+      <button class="tp-start" id="tpSBtn" onclick="tpToggle()">Kreni</button>
+      <button class="tp-reset" onclick="tpReset()">Reset</button>
+    </div>
+    <div class="tp-cust">
+      <input type="number" id="tpCust" placeholder="sekunde..." min="1" max="9999">
+      <button onclick="tpCustSet()">Postavi</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="nb active" id="bn0" onclick="showPg('trening',0)">
+    <div class="nb-ico">🏋️</div><div class="nb-lbl">Trening</div><div class="nb-dot"></div>
+  </button>
+  <button class="nb" id="bn1" onclick="showPg('plan',1)">
+    <div class="nb-ico">📋</div><div class="nb-lbl">Dani</div><div class="nb-dot"></div>
+  </button>
+  <button class="nb" id="bn2" onclick="showPg('statistike',2)">
+    <div class="nb-ico">📊</div><div class="nb-lbl">Stats</div><div class="nb-dot"></div>
+  </button>
+  <button class="nb" id="bn3" onclick="showPg('tajmer',3)">
+    <div class="nb-ico">⏱</div><div class="nb-lbl">Tajmer</div><div class="nb-dot"></div>
+  </button>
+</nav>
+
+<script>
+// ═══ PWA ═══
+(()=>{
+  const m={name:"Trening Pro",short_name:"Trening",start_url:".",display:"standalone",background_color:"#09090b",theme_color:"#09090b",orientation:"portrait",icons:[{src:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",sizes:"192x192",type:"image/png"}]};
+  try{const b=new Blob([JSON.stringify(m)],{type:'application/json'});document.getElementById('pwa-manifest').href=URL.createObjectURL(b);}catch(e){}
+  if('serviceWorker' in navigator){
+    const sw=`const C='tp-v5';self.addEventListener('install',e=>{self.skipWaiting()});self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.open(C).then(c=>c.match(e.request).then(r=>{const nw=fetch(e.request).then(res=>{if(res&&res.status===200)c.put(e.request,res.clone());return res});return r||nw})))});`;
+    try{const b=new Blob([sw],{type:'application/javascript'});navigator.serviceWorker.register(URL.createObjectURL(b));}catch(e){}
+  }
+})();
+
+// ═══ META ═══
+const BPM={
+  grudi:   {l:'Grudi',   c:'var(--pk)'},
+  ledja:   {l:'Leđa',    c:'var(--bl)'},
+  ramena:  {l:'Ramena',  c:'var(--pu)'},
+  biceps:  {l:'Biceps',  c:'var(--ac)'},
+  triceps: {l:'Triceps', c:'var(--or)'},
+  noge:    {l:'Noge',    c:'var(--gr)'},
+  abs:     {l:'Abs',     c:'var(--rd)'},
+  fullbody:{l:'Full Body',c:'var(--am)'},
+};
+
+const MC={
+  'Grudi':'var(--pk)','Leđa':'var(--bl)','Ramena':'var(--pu)',
+  'Biceps':'var(--ac)','Triceps':'var(--or)','Noge':'var(--gr)',
+  'Abs':'var(--rd)','Ruke':'var(--am)','Push':'var(--pk)',
+  'Pull':'var(--bl)','Legs':'var(--gr)','Full Body':'var(--am)',
+  'Upper':'var(--pu)','Lower':'var(--gr)',
+};
+
+// ═══ EXERCISE DB ═══
+const DB={
+  grudi:[
+    {n:"Dumbbell Floor Press",eq:"bucice",sets:4,reps:"10–12",m:"Grudi · Triceps",d:2,desc:"Lezi na leđa, bučice u visini grudi, laktovi pod 45°. Potisni gore do skoro punog ispružanja. Floor press štiti ramena bolje od klupe."},
+    {n:"Dumbbell Flyes",eq:"bucice",sets:3,reps:"12–15",m:"Grudi (izolacija)",d:2,desc:"Lezi, lagano savijeni laktovi. Spuštaj ruke u stranu u luku dok ne osetiš istezanje. Fokus na grudi, ne na ruke."},
+    {n:"Dumbbell Pullover",eq:"bucice",sets:3,reps:"12",m:"Grudi · Serratus",d:2,desc:"Drži jednu bučicu s obe ruke iznad grudi. Spusti nazad iza glave, vrati gore. Odlično za istezanje grudnog koša."},
+    {n:"Incline DB Press",eq:"bucice",sets:4,reps:"10",m:"Gornji deo grudi",d:3,desc:"Nagnuta površina 30–45°. Aktivira gornji deo grudi koji je teško pogoditi floor press-om."},
+    {n:"Neutral Grip Floor Press",eq:"bucice",sets:3,reps:"12",m:"Grudi · Triceps",d:1,desc:"Floor press s hammer gripom. Smanjuje naprezanje ramena. Dobro za oporavak ili prevenciju bola."},
+    {n:"Sklekovi — standardni",eq:"kali",sets:4,reps:"max",m:"Grudi · Triceps · Ramena",d:1,desc:"Ruke na širini ramena, telo ravno. Kontrolisano dole, eksplozivno gore. Osnova svega."},
+    {n:"Wide Arm Sklekovi",eq:"kali",sets:3,reps:"max",m:"Grudi (naglasak)",d:2,desc:"Ruke šire od ramena. Fokus se pomera na grudi. Sporo spuštanje 3s."},
+    {n:"Diamond Sklekovi",eq:"kali",sets:3,reps:"max",m:"Triceps · Unutrašnje grudi",d:3,desc:"Ruke u obliku dijamanta ispod grudi. Najteža kalistenik varijanta za triceps."},
+    {n:"Decline Sklekovi",eq:"kali",sets:3,reps:"10–12",m:"Gornje grudi · Ramena",d:3,desc:"Noge na povišenoj površini. Aktivira gornji deo grudi i prednja ramena."},
+    {n:"Archer Sklekovi",eq:"kali",sets:3,reps:"6–8/str",m:"Grudi (jednostrano)",d:3,desc:"Jedna ruka savijena, druga ispružena. Naizmenično. Prelaz ka jednoručnom sklepu."},
+  ],
+  ledja:[
+    {n:"Jednoručni DB Row",eq:"bucice",sets:4,reps:"10–12/str",m:"Leđa · Romboid",d:2,desc:"Koleno i ruka za oslonac. Vuci bučicu do kukova, lakat ide nazad i gore. Ne rotiraj trup."},
+    {n:"Bent Over DB Row",eq:"bucice",sets:4,reps:"10–12",m:"Cela leđa · Biceps",d:2,desc:"Predklon 45°, bučice u svakoj ruci. Vuci obe do stomaka. Leđa ravna uvek."},
+    {n:"Romanian Deadlift",eq:"bucice",sets:4,reps:"10–12",m:"Zadnja loža · Zadnjica · Donja leđa",d:2,desc:"Savijaj u kukovima, ne kolenima. Oseti istezanje zadnje lože. Leđa ravna tokom celog pokreta."},
+    {n:"DB Shrugs",eq:"bucice",sets:3,reps:"15–20",m:"Trapez",d:1,desc:"Podizaj ramena direktno gore, drži 1s. Bez kružnih pokreta."},
+    {n:"DB Upright Row",eq:"bucice",sets:3,reps:"12",m:"Trapez · Zadnja ramena",d:2,desc:"Vuci bučice uz telo do visine brade. Laktovi vode pokret gore."},
+    {n:"Renegade Row",eq:"bucice",sets:4,reps:"8/str",m:"Leđa · Core · Ramena",d:3,desc:"Plank na bučicama, jedna ruka vuče. Core sprečava rotaciju — to je cela poenta."},
+    {n:"Inverted Row",eq:"kali",sets:4,reps:"max",m:"Leđa · Biceps · Core",d:2,desc:"Ispod stola ili grede. Telo ravno kao plank. Što horizontalnije — to teže."},
+    {n:"Superman Hold",eq:"kali",sets:3,reps:"20–30s",m:"Donja leđa · Zadnjica",d:1,desc:"Na stomaku, podizaj ruke i noge istovremeno. Odlično za donju leđnu muskulaturu."},
+    {n:"Reverse Snow Angel",eq:"kali",sets:3,reps:"15",m:"Donja leđa · Trapez",d:1,desc:"Lezi na stomak, kliži ruke od kukova do iznad glave. Stiskanje lopatica."},
+    {n:"Good Morning (BW)",eq:"kali",sets:3,reps:"15",m:"Donja leđa · Zadnja loža",d:1,desc:"Ruke iza glave, predklon u kukovima do paralele. Jača donja leđa, povećava fleksibilnost."},
+  ],
+  ramena:[
+    {n:"DB Shoulder Press",eq:"bucice",sets:4,reps:"10–12",m:"Prednja i bočna ramena",d:2,desc:"Bučice u visini ušiju, laktovi pod 90°. Potisni gore. Core zaključan tokom celog pokreta."},
+    {n:"Arnold Press",eq:"bucice",sets:3,reps:"10–12",m:"Sve 3 glave deltoidnog",d:2,desc:"Počni s bučicama ispred lica, rotacijom guraj gore. Aktivira ceo deltoidni mišić."},
+    {n:"Lateral Raise",eq:"bucice",sets:4,reps:"15",m:"Bočna ramena",d:1,desc:"Lagane bučice! Podizaj do visine ramena. Sporo spuštanje 3s. Najvažnija izolaciona vežba."},
+    {n:"Front Raise",eq:"bucice",sets:3,reps:"12",m:"Prednja ramena",d:1,desc:"Podizaj naizmenično napred do visine ramena. Striktna forma, bez zamaha telom."},
+    {n:"Rear Delt Fly",eq:"bucice",sets:4,reps:"15",m:"Zadnja ramena · Romboid",d:2,desc:"Predklon 90°, podizaj bučice u stranu. Najvažnija vežba za zapostavljeni zadnji deo ramena."},
+    {n:"Jednoručni Lateral Raise",eq:"bucice",sets:3,reps:"15/str",m:"Bočna ramena (izolacija)",d:2,desc:"Drži se nečeg slobodnom rukom. Veći opseg pokreta, bolja izolacija."},
+    {n:"DB Upright Row",eq:"bucice",sets:3,reps:"12",m:"Trapez · Bočna ramena",d:2,desc:"Bučice ispred tela, vuci uz telo do visine brade, laktovi vode gore."},
+    {n:"Pike Sklekovi",eq:"kali",sets:4,reps:"12–15",m:"Prednja ramena · Triceps",d:2,desc:"Obrnuto V. Spusti glavu između ruku. Što vertikalnije telo, to bolje cilja ramena."},
+    {n:"Wall Handstand Hold",eq:"kali",sets:3,reps:"20–30s",m:"Cela ramena · Core",d:3,desc:"Ručna stojka uz zid. Gradi neverovatnu snagu ramena. Počni s manjim trajanjem."},
+    {n:"Lateral Raise — tempo",eq:"kali",sets:3,reps:"20",m:"Bočna ramena (aktivacija)",d:1,desc:"Bez tega, 4s gore 4s dole. Odlično zagrevanje pre teškog treninga s bučicama."},
+  ],
+  biceps:[
+    {n:"Standard DB Curl",eq:"bucice",sets:4,reps:"12",m:"Biceps brachii",d:1,desc:"Laktovi uz telo zaključani. Naizmenično ili oba. Rotacija dlana na vrhu pokreta."},
+    {n:"Hammer Curl",eq:"bucice",sets:4,reps:"12",m:"Brachialis · Podlaktica",d:1,desc:"Palac uvek gore. Gradi debljinu ruke. Veoma efikasno, često zapostavljeno."},
+    {n:"Koncentracioni Curl",eq:"bucice",sets:3,reps:"12/str",m:"Biceps (izolacija)",d:1,desc:"Lakat naslonjen na unutrašnjost butine. Maksimalna izolacija bez pomoći tela."},
+    {n:"Incline DB Curl",eq:"bucice",sets:3,reps:"10",m:"Dugi snop bicepsa",d:2,desc:"Nagnuto sedenje unazad. Ruke vise iza tela — produžen opseg, jači stimulans dugog snopa."},
+    {n:"Zottman Curl",eq:"bucice",sets:3,reps:"10",m:"Biceps + Podlaktica",d:2,desc:"Curl gore s normalnim hvatom. Na vrhu rotiraj (dlan dole) i spusti kao reverse curl."},
+    {n:"21s Curl",eq:"bucice",sets:3,reps:"21 (7+7+7)",m:"Biceps (kompletno)",d:2,desc:"7 od dna do pola, 7 od pola do vrha, 7 punog opsega. Bez odmora između. Ubojit pump."},
+    {n:"Cross Body Curl",eq:"bucice",sets:3,reps:"12/str",m:"Brachialis · Biceps",d:1,desc:"Bučica ide ka suprotnom ramenu. Gradi brachialis koji gura biceps gore."},
+    {n:"Chin-Up",eq:"kali",sets:4,reps:"max",m:"Biceps · Leđa",d:3,desc:"Uski hvat dlanovima prema tebi. Aktivira biceps znatno više od regularnog pull-upa."},
+  ],
+  triceps:[
+    {n:"DB Skull Crusher",eq:"bucice",sets:4,reps:"12",m:"Sve 3 glave tricepsa",d:2,desc:"Savij samo u laktu, spusti bučice ka sljepoočnicama. Laktovi ne idu u stranu."},
+    {n:"Overhead Triceps Extension",eq:"bucice",sets:4,reps:"12",m:"Dugi snop tricepsa",d:2,desc:"Bučica iza glave. Dugi snop se aktivira samo kad je ruka podignuta — nezamenljivo."},
+    {n:"Triceps Kickback",eq:"bucice",sets:3,reps:"15/str",m:"Bočna i medijalna glava",d:1,desc:"Predklon, nadlaktica paralelna s podom. Potpuno ispruži lakat na kraju pokreta."},
+    {n:"Close Grip Floor Press",eq:"bucice",sets:3,reps:"12",m:"Triceps · Unutrašnje grudi",d:2,desc:"Laktovi uz telo, bučice zajedno. Manje naprezanje ramena nego bench."},
+    {n:"Tate Press",eq:"bucice",sets:3,reps:"12",m:"Triceps (medijalna glava)",d:2,desc:"Laktovi prema spolja i dole kao da ih otvaraš. Fenomenalna za medijalnu glavu."},
+    {n:"Diamond Sklekovi",eq:"kali",sets:4,reps:"max",m:"Triceps (izolacija)",d:3,desc:"Dijamant ispod grudi. Laktovi uz telo. Najjača kalistenik vežba za triceps."},
+    {n:"Bench Dips",eq:"kali",sets:4,reps:"max",m:"Triceps · Zadnja ramena",d:2,desc:"Ruke na klupi iza sebe. Noge ispružene. Spusti do 90°, nazad gore."},
+    {n:"Close Grip Sklekovi",eq:"kali",sets:3,reps:"max",m:"Triceps · Grudi",d:2,desc:"Ruke na širini ramena, laktovi uz telo. Visoko efikasno bez opreme."},
+  ],
+  noge:[
+    {n:"Goblet Squat",eq:"bucice",sets:4,reps:"12–15",m:"Kvadricepsi · Zadnjica",d:2,desc:"Bučica vertikalno ispred grudi. Duboko dole, kolena prate prste, peta na podu."},
+    {n:"Romanian Deadlift",eq:"bucice",sets:4,reps:"10–12",m:"Zadnja loža · Zadnjica",d:2,desc:"Savijaj u kukovima, oseti istezanje zadnje lože. Leđa uvek ravna."},
+    {n:"DB Lunge",eq:"bucice",sets:4,reps:"10/noga",m:"Kvadricepsi · Zadnjica · Ravnoteža",d:2,desc:"Bučice u rukama, naizmenični iskoraci. Koleno skoro dodiruje pod. Trup uspravan."},
+    {n:"Sumo Squat s bučicom",eq:"bucice",sets:3,reps:"15",m:"Unutrašnja butina · Zadnjica",d:1,desc:"Širi stav, prsti pod 45°, bučica između nogu. Naglasak na unutrašnjost butine."},
+    {n:"DB Step Up",eq:"bucice",sets:3,reps:"10/noga",m:"Kvadricepsi · Zadnjica",d:2,desc:"Bučice u rukama, stepenica ili klupa. Popni se jednom nogom, kontrolisano sidi."},
+    {n:"DB Calf Raise",eq:"bucice",sets:4,reps:"20",m:"Listovi",d:1,desc:"Peta visi s ivice stepenice. Podizaj se na prste, drži 1s gore, sporo dole."},
+    {n:"Bulgarian Split Squat",eq:"bucice",sets:4,reps:"10/noga",m:"Kvadricepsi · Zadnjica (jednostrano)",d:3,desc:"Zadnja noga na površini. Jedna od najtežih vežbi za noge. Otkriva asimetrije."},
+    {n:"DB Single Leg Deadlift",eq:"bucice",sets:3,reps:"10/noga",m:"Zadnja loža · Zadnjica · Ravnoteža",d:3,desc:"Stoji na jednoj nozi, predklon, slobodna noga ide nazad. Ubojito za propriocepciju."},
+    {n:"Jump Squat",eq:"kali",sets:4,reps:"10",m:"Kvadricepsi · Zadnjica (eksplozivno)",d:2,desc:"Polu-skvoter, eksplozivni skok gore. Meko sleti direktno u sledeći skvoter."},
+    {n:"Wall Sit",eq:"kali",sets:3,reps:"45–60s",m:"Kvadricepsi (izometrično)",d:2,desc:"Leđa na zidu, kolena pod 90°. Boli drugačije od dinamičnih vežbi. Meri napredak."},
+    {n:"Glute Bridge",eq:"kali",sets:4,reps:"15–20",m:"Zadnjica · Zadnja loža",d:1,desc:"Potisni kukove gore, drži 2s, maksimalno zategni zadnjicu. Sporo dole."},
+    {n:"Single Leg Glute Bridge",eq:"kali",sets:3,reps:"12/noga",m:"Zadnjica (jednostrano)",d:2,desc:"Jedna noga ispružena gore. Jače aktivira svaku stranu, otkriva razliku."},
+    {n:"Bulgarian Split Squat (BW)",eq:"kali",sets:3,reps:"12/noga",m:"Kvadricepsi · Zadnjica",d:3,desc:"Ista pozicija bez bučica. Odlično zagrevanje ili lakša varijanta."},
+  ],
+  abs:[
+    {n:"Russian Twist s bučicom",eq:"bucice",sets:4,reps:"20 (10/str)",m:"Kosi trbušnjaci",d:2,desc:"Sedi pod 45°, noge u vazduhu. Rame ka suprotnom kolenu. Što sporije — to efektivnije."},
+    {n:"Weighted Crunch",eq:"bucice",sets:4,reps:"15",m:"Gornji trbušnjaci",d:1,desc:"Bučica ispružena iznad glave. Savi se gore. Veće opterećenje nego standardni crunch."},
+    {n:"DB Side Bend",eq:"bucice",sets:3,reps:"15/str",m:"Obliques",d:1,desc:"Bučica u jednoj ruci, nagnuti se u stranu i vrati. Cela serija na jednoj strani."},
+    {n:"Leg Raise s tegom",eq:"bucice",sets:4,reps:"12",m:"Donji trbušnjaci",d:2,desc:"Bučica između stopala. Podizaj do 90°, ne dotakni pod između ponavljanja."},
+    {n:"Windshield Wiper s bučicom",eq:"bucice",sets:3,reps:"10/str",m:"Kosi trbušnjaci · Core",d:3,desc:"Noge 90° gore, drži bučicu za oslonac. Spuštaj noge naizmenično na svaku stranu."},
+    {n:"Plank",eq:"kali",sets:4,reps:"45–60s",m:"Core (svi slojevi)",d:1,desc:"Zategni sve — stražnjicu, kvadricepse, trbuh. Drži dok se tresiš — tad zaista radi."},
+    {n:"Crunch",eq:"kali",sets:4,reps:"20",m:"Gornji trbušnjaci",d:1,desc:"Ramena odvajaju od poda, donja leđa ostaju. Kontrolisano i sporo, bez zamaha."},
+    {n:"Leg Raise",eq:"kali",sets:4,reps:"15",m:"Donji trbušnjaci",d:2,desc:"Podizaj do 90° bez zamaha. Donja leđa pritisnuta na pod tokom celog pokreta."},
+    {n:"Bicycle Crunch",eq:"kali",sets:3,reps:"20/str",m:"Kosi trbušnjaci",d:2,desc:"Naizmenično levo koleno + desno rame do pune rotacije. Sporo — fokus na kontrakciju."},
+    {n:"Mountain Climbers",eq:"kali",sets:3,reps:"30s",m:"Core · Ramena · Cardio",d:2,desc:"Vuci kolena ka grudima što brže. Kukovi dole. Cardio i core u jednoj vežbi."},
+    {n:"Flutter Kicks",eq:"kali",sets:3,reps:"30s",m:"Donji trbušnjaci",d:2,desc:"Noge 15cm od poda, naizmenično gore-dole. Leđa pritisnuta. Boli za 15 sekundi."},
+    {n:"Hollow Body Hold",eq:"kali",sets:3,reps:"20–30s",m:"Duboki core",d:3,desc:"Telo u obliku banane, donja leđa pritisnuta. Osnova gimnastičke core snage."},
+    {n:"V-Up",eq:"kali",sets:3,reps:"15",m:"Ceo trbuh",d:3,desc:"Istovremeno podizaj noge i gornji deo — rukama dotakni prste. Maksimalna kontrakcija."},
+    {n:"Side Plank",eq:"kali",sets:3,reps:"30s/str",m:"Kosi trbušnjaci · QL",d:2,desc:"Bočno na podlaktici, telo ravno. Kukovi gore. Varijacije: dizanje kuka za više intenziteta."},
+    {n:"Dead Bug",eq:"kali",sets:3,reps:"10/str",m:"Duboki core",d:2,desc:"Naizmenično spuštaj suprotnu ruku i nogu. Donja leđa UVEK pritisnuta. Prava core kontrola."},
+    {n:"Dragon Flag",eq:"kali",sets:3,reps:"5–8",m:"Ceo core · Serratus",d:3,desc:"Drži iza glave, podizaj celo telo od ramena. Kontrolisano spuštanje. Vežba Brus Lija."},
+  ],
+  fullbody:[
+    {n:"DB Thruster",eq:"bucice",sets:4,reps:"10",m:"Celo telo (compound)",d:3,desc:"Skvoter + shoulder press u jednom pokretu. Kardio i snaga istovremeno. Ubojito naporno."},
+    {n:"Devil's Press",eq:"bucice",sets:3,reps:"8",m:"Celo telo (hardcore)",d:3,desc:"Burpee s bučicama pa overhead press. Jedna od najtežih full-body vežbi."},
+    {n:"Man Maker",eq:"bucice",sets:3,reps:"6",m:"Celo telo (maksimalni volumen)",d:3,desc:"Plank, row desno, row levo, skleka, skok u skvoter, clean, press. 7 pokreta = 1 rep."},
+    {n:"DB Clean and Press",eq:"bucice",sets:4,reps:"8",m:"Noge · Leđa · Ramena",d:3,desc:"Eksplozivni pull do ramena, pa press gore. Atletski pokret koji angažuje celo telo."},
+    {n:"DB Swing",eq:"bucice",sets:4,reps:"15",m:"Zadnjica · Leđa · Core",d:2,desc:"Bučica između nogu, eksplozivno ispruži kukove. Snaga iz zadnjice, ne ruku."},
+    {n:"DB Deadlift–Curl–Press",eq:"bucice",sets:3,reps:"8",m:"Celo telo",d:3,desc:"Mrtvo dizanje + curl + shoulder press. 3 compound vežbe u jednom nizu."},
+    {n:"Burpee",eq:"kali",sets:4,reps:"10",m:"Celo telo · Cardio",d:2,desc:"Dole, plank, skleka, skok gore. Osnova svakog intenzivnog treninga."},
+    {n:"Bear Crawl",eq:"kali",sets:3,reps:"30s",m:"Core · Ramena · Koordinacija",d:2,desc:"Na sve četiri, kolena 2–3cm od poda. Naizmenično suprotna ruka i noga."},
+    {n:"Jump Lunge",eq:"kali",sets:3,reps:"10/noga",m:"Noge · Eksplozivnost",d:3,desc:"Iskorak, skok, zamena nogu u vazduhu. Meko sleti direktno u sledeći iskorak."},
+    {n:"Inchworm",eq:"kali",sets:3,reps:"10",m:"Core · Ramena · Fleksibilnost",d:2,desc:"Hodi rukama do planka, skleka (opciono), hodi nogama do ruku."},
+  ],
+};
+
+// ═══ PLANS ═══
+const PLANS={
+  ppl:{
+    name:"Push / Pull / Legs",
+    desc:"Najefikasiji split za napredne · 6 treninga nedeljno",
+    freq:"6×/ned",
+    days:[
+      {day:"Ponedeljak",abbr:"PON",focus:"Push",rest:false,color:"var(--pk)",muscles:["Grudi","Ramena","Triceps"],
+       exs:[{bp:'grudi',i:0,sets:4,reps:"10–12"},{bp:'grudi',i:1,sets:3,reps:"12–15"},{bp:'grudi',i:3,sets:3,reps:"10"},{bp:'ramena',i:0,sets:4,reps:"10–12"},{bp:'ramena',i:2,sets:3,reps:"15"},{bp:'triceps',i:1,sets:3,reps:"12"},{bp:'triceps',i:5,sets:3,reps:"max"}]},
+      {day:"Utorak",abbr:"UTO",focus:"Pull",rest:false,color:"var(--bl)",muscles:["Leđa","Biceps"],
+       exs:[{bp:'ledja',i:1,sets:4,reps:"10–12"},{bp:'ledja',i:0,sets:4,reps:"10–12/str"},{bp:'ledja',i:2,sets:3,reps:"10–12"},{bp:'biceps',i:0,sets:4,reps:"12"},{bp:'biceps',i:1,sets:3,reps:"12"},{bp:'biceps',i:2,sets:3,reps:"12/str"}]},
+      {day:"Sreda",abbr:"SRE",focus:"Legs + Abs",rest:false,color:"var(--gr)",muscles:["Noge","Abs"],
+       exs:[{bp:'noge',i:0,sets:4,reps:"12–15"},{bp:'noge',i:1,sets:4,reps:"10–12"},{bp:'noge',i:2,sets:3,reps:"10/noga"},{bp:'noge',i:10,sets:3,reps:"15–20"},{bp:'abs',i:5,sets:3,reps:"45–60s"},{bp:'abs',i:0,sets:3,reps:"20"},{bp:'abs',i:7,sets:3,reps:"15"}]},
+      {day:"Četvrtak",abbr:"ČET",focus:"Push B",rest:false,color:"var(--pk)",muscles:["Grudi","Ramena","Triceps"],
+       exs:[{bp:'grudi',i:5,sets:4,reps:"max"},{bp:'grudi',i:7,sets:3,reps:"max"},{bp:'ramena',i:1,sets:3,reps:"10–12"},{bp:'ramena',i:4,sets:3,reps:"15"},{bp:'triceps',i:0,sets:4,reps:"12"},{bp:'triceps',i:6,sets:3,reps:"max"}]},
+      {day:"Petak",abbr:"PET",focus:"Pull B",rest:false,color:"var(--bl)",muscles:["Leđa","Biceps"],
+       exs:[{bp:'ledja',i:5,sets:3,reps:"8/str"},{bp:'ledja',i:6,sets:4,reps:"max"},{bp:'ledja',i:7,sets:3,reps:"20–30s"},{bp:'biceps',i:4,sets:3,reps:"10"},{bp:'biceps',i:5,sets:3,reps:"21"},{bp:'biceps',i:7,sets:4,reps:"max"}]},
+      {day:"Subota",abbr:"SUB",focus:"Legs + Abs B",rest:false,color:"var(--gr)",muscles:["Noge","Abs"],
+       exs:[{bp:'noge',i:6,sets:4,reps:"10/noga"},{bp:'noge',i:7,sets:3,reps:"10/noga"},{bp:'noge',i:8,sets:4,reps:"10"},{bp:'noge',i:11,sets:3,reps:"12/noga"},{bp:'abs',i:11,sets:3,reps:"20–30s"},{bp:'abs',i:12,sets:3,reps:"15"},{bp:'abs',i:13,sets:3,reps:"30s/str"}]},
+      {day:"Nedelja",abbr:"NED",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+    ]
+  },
+  ul:{
+    name:"Upper / Lower",
+    desc:"Klasičan 4-dnevni split za balansiran razvoj",
+    freq:"4×/ned",
+    days:[
+      {day:"Ponedeljak",abbr:"PON",focus:"Upper A",rest:false,color:"var(--pu)",muscles:["Grudi","Leđa","Ramena","Biceps","Triceps"],
+       exs:[{bp:'grudi',i:0,sets:4,reps:"10"},{bp:'ledja',i:1,sets:4,reps:"10"},{bp:'ramena',i:0,sets:3,reps:"10–12"},{bp:'biceps',i:0,sets:3,reps:"12"},{bp:'triceps',i:0,sets:3,reps:"12"},{bp:'grudi',i:5,sets:3,reps:"max"}]},
+      {day:"Utorak",abbr:"UTO",focus:"Lower A",rest:false,color:"var(--gr)",muscles:["Noge","Abs"],
+       exs:[{bp:'noge',i:0,sets:4,reps:"12"},{bp:'noge',i:1,sets:4,reps:"10–12"},{bp:'noge',i:2,sets:3,reps:"10/noga"},{bp:'noge',i:10,sets:4,reps:"15"},{bp:'noge',i:5,sets:3,reps:"20"},{bp:'abs',i:5,sets:3,reps:"45s"}]},
+      {day:"Sreda",abbr:"SRE",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+      {day:"Četvrtak",abbr:"ČET",focus:"Upper B",rest:false,color:"var(--pu)",muscles:["Grudi","Leđa","Ramena","Biceps","Triceps"],
+       exs:[{bp:'grudi',i:3,sets:4,reps:"10"},{bp:'ledja',i:0,sets:4,reps:"10–12/str"},{bp:'ramena',i:2,sets:4,reps:"15"},{bp:'biceps',i:1,sets:3,reps:"12"},{bp:'triceps',i:1,sets:3,reps:"12"},{bp:'grudi',i:6,sets:3,reps:"max"}]},
+      {day:"Petak",abbr:"PET",focus:"Lower B",rest:false,color:"var(--gr)",muscles:["Noge","Abs"],
+       exs:[{bp:'noge',i:6,sets:4,reps:"10/noga"},{bp:'noge',i:7,sets:3,reps:"10/noga"},{bp:'noge',i:8,sets:3,reps:"10"},{bp:'noge',i:9,sets:3,reps:"45–60s"},{bp:'abs',i:13,sets:3,reps:"30s/str"},{bp:'abs',i:0,sets:3,reps:"20"}]},
+      {day:"Subota",abbr:"SUB",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+      {day:"Nedelja",abbr:"NED",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+    ]
+  },
+  fb:{
+    name:"Full Body 3×",
+    desc:"Idealno za početnike · 3 treninga nedeljno",
+    freq:"3×/ned",
+    days:[
+      {day:"Ponedeljak",abbr:"PON",focus:"Full Body A",rest:false,color:"var(--am)",muscles:["Noge","Grudi","Leđa","Ramena"],
+       exs:[{bp:'noge',i:0,sets:4,reps:"12"},{bp:'grudi',i:0,sets:4,reps:"10–12"},{bp:'ledja',i:1,sets:3,reps:"10"},{bp:'ramena',i:0,sets:3,reps:"10–12"},{bp:'biceps',i:1,sets:3,reps:"12"},{bp:'triceps',i:1,sets:3,reps:"12"},{bp:'abs',i:5,sets:3,reps:"45s"}]},
+      {day:"Utorak",abbr:"UTO",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+      {day:"Sreda",abbr:"SRE",focus:"Full Body B",rest:false,color:"var(--am)",muscles:["Noge","Grudi","Leđa","Ramena"],
+       exs:[{bp:'noge',i:6,sets:3,reps:"10/noga"},{bp:'grudi',i:5,sets:4,reps:"max"},{bp:'ledja',i:0,sets:4,reps:"10"},{bp:'ramena',i:1,sets:3,reps:"10–12"},{bp:'biceps',i:5,sets:3,reps:"21"},{bp:'triceps',i:5,sets:3,reps:"max"},{bp:'abs',i:0,sets:3,reps:"20"}]},
+      {day:"Četvrtak",abbr:"ČET",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+      {day:"Petak",abbr:"PET",focus:"Full Body C",rest:false,color:"var(--am)",muscles:["Noge","Grudi","Leđa","Abs"],
+       exs:[{bp:'noge',i:1,sets:4,reps:"10–12"},{bp:'grudi',i:3,sets:3,reps:"10"},{bp:'ledja',i:5,sets:3,reps:"8/str"},{bp:'ramena',i:4,sets:3,reps:"15"},{bp:'biceps',i:7,sets:3,reps:"max"},{bp:'triceps',i:0,sets:3,reps:"12"},{bp:'abs',i:7,sets:3,reps:"15"}]},
+      {day:"Subota",abbr:"SUB",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+      {day:"Nedelja",abbr:"NED",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+    ]
+  },
+  bro:{
+    name:"Bro Split",
+    desc:"Klasičan bodybuilding split · 5 treninga nedeljno",
+    freq:"5×/ned",
+    days:[
+      {day:"Ponedeljak",abbr:"PON",focus:"Grudi",rest:false,color:"var(--pk)",muscles:["Grudi"],
+       exs:[{bp:'grudi',i:0,sets:4,reps:"10–12"},{bp:'grudi',i:1,sets:3,reps:"12–15"},{bp:'grudi',i:3,sets:4,reps:"10"},{bp:'grudi',i:2,sets:3,reps:"12"},{bp:'grudi',i:5,sets:4,reps:"max"},{bp:'grudi',i:8,sets:3,reps:"10–12"}]},
+      {day:"Utorak",abbr:"UTO",focus:"Leđa",rest:false,color:"var(--bl)",muscles:["Leđa"],
+       exs:[{bp:'ledja',i:1,sets:4,reps:"10–12"},{bp:'ledja',i:0,sets:4,reps:"10–12/str"},{bp:'ledja',i:2,sets:3,reps:"10–12"},{bp:'ledja',i:3,sets:3,reps:"15–20"},{bp:'ledja',i:6,sets:4,reps:"max"},{bp:'ledja',i:7,sets:3,reps:"20–30s"}]},
+      {day:"Sreda",abbr:"SRE",focus:"Ramena",rest:false,color:"var(--pu)",muscles:["Ramena"],
+       exs:[{bp:'ramena',i:0,sets:4,reps:"10–12"},{bp:'ramena',i:1,sets:3,reps:"10–12"},{bp:'ramena',i:2,sets:4,reps:"15"},{bp:'ramena',i:4,sets:4,reps:"15"},{bp:'ramena',i:3,sets:3,reps:"12"},{bp:'ramena',i:7,sets:3,reps:"12–15"}]},
+      {day:"Četvrtak",abbr:"ČET",focus:"Noge + Abs",rest:false,color:"var(--gr)",muscles:["Noge","Abs"],
+       exs:[{bp:'noge',i:0,sets:4,reps:"12–15"},{bp:'noge',i:1,sets:4,reps:"10–12"},{bp:'noge',i:2,sets:4,reps:"10/noga"},{bp:'noge',i:6,sets:3,reps:"10/noga"},{bp:'noge',i:10,sets:3,reps:"15–20"},{bp:'abs',i:5,sets:4,reps:"45–60s"},{bp:'abs',i:7,sets:4,reps:"15"},{bp:'abs',i:0,sets:3,reps:"20"}]},
+      {day:"Petak",abbr:"PET",focus:"Ruke",rest:false,color:"var(--am)",muscles:["Biceps","Triceps"],
+       exs:[{bp:'biceps',i:0,sets:4,reps:"12"},{bp:'biceps',i:1,sets:3,reps:"12"},{bp:'biceps',i:5,sets:3,reps:"21"},{bp:'biceps',i:7,sets:3,reps:"max"},{bp:'triceps',i:0,sets:4,reps:"12"},{bp:'triceps',i:1,sets:4,reps:"12"},{bp:'triceps',i:5,sets:3,reps:"max"}]},
+      {day:"Subota",abbr:"SUB",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+      {day:"Nedelja",abbr:"NED",focus:"Odmor",rest:true,color:"var(--m1)",muscles:[],exs:[]},
+    ]
+  }
+};
+
+// ═══ STATE ═══
+const S={bp:'grudi',flt:'sve',rd:60};
+const PS={pid:'ppl',view:'weeks',dayIdx:null};
+let pSets={},pWeights={},mainSets={},mainWeights={};
+let sesStart=Date.now(),sesActive=false,sesIv=null;
+
+try{
+  const sv=JSON.parse(localStorage.getItem('tp_v6')||'{}');
+  if(sv.mainSets) mainSets=sv.mainSets;
+  if(sv.mainWeights) mainWeights=sv.mainWeights;
+  if(sv.pSets) pSets=sv.pSets;
+  if(sv.pWeights) pWeights=sv.pWeights;
+  if(sv.rd) S.rd=sv.rd;
+  if(sv.pid) PS.pid=sv.pid;
+}catch(e){}
+
+function save(){
+  try{localStorage.setItem('tp_v6',JSON.stringify({mainSets,mainWeights,pSets,pWeights,rd:S.rd,pid:PS.pid}));}catch(e){}
+}
+
+// ═══ HELPERS ═══
+const f2=n=>n<10?'0'+n:n;
+const fmtS=s=>f2(Math.floor(s/60))+':'+f2(s%60);
+
+function getTotals(){
+  let d=0,t=0;
+  Object.keys(DB).forEach(bp=>DB[bp].forEach((ex,i)=>{
+    for(let j=0;j<ex.sets;j++){t++;if(mainSets[`${bp}-${i}-${j}`])d++;}
+  }));
+  return{d,t};
+}
+function getBpTotals(bp){
+  let d=0,t=0;
+  DB[bp].forEach((ex,i)=>{for(let j=0;j<ex.sets;j++){t++;if(mainSets[`${bp}-${i}-${j}`])d++;}});
+  return{d,t};
+}
+function isExDone(bp,i){
+  return DB[bp][i]?[...Array(DB[bp][i].sets)].every((_,j)=>mainSets[`${bp}-${i}-${j}`]):false;
+}
+function getVolume(){
+  let v=0;
+  Object.keys(DB).forEach(bp=>DB[bp].forEach((ex,i)=>{
+    const w=parseFloat(mainWeights[`${bp}-${i}`])||0;
+    if(!w)return;
+    let ds=0;for(let j=0;j<ex.sets;j++)if(mainSets[`${bp}-${i}-${j}`])ds++;
+    v+=ds*w;
+  }));
+  return v;
+}
+
+// Plan totals
+function getPlanDayTotals(pid,di){
+  const day=PLANS[pid].days[di];
+  let d=0,t=0;
+  day.exs.forEach((ex,ei)=>{
+    for(let si=0;si<ex.sets;si++){t++;if(pSets[`${pid}-${di}-${ei}-${si}`])d++;}
+  });
+  return{d,t};
+}
+function getPlanTotals(pid){
+  let d=0,t=0;
+  PLANS[pid].days.forEach((_,di)=>{const r=getPlanDayTotals(pid,di);d+=r.d;t+=r.t;});
+  return{d,t};
+}
+function isPlanExDone(pid,di,ei){
+  const ex=PLANS[pid].days[di].exs[ei];
+  return ex?[...Array(ex.sets)].every((_,si)=>pSets[`${pid}-${di}-${ei}-${si}`]):false;
+}
+
+// ═══ HEADER ═══
+function updateHeader(){
+  const{d,t}=getTotals();
+  const pct=t>0?Math.round(d/t*100):0;
+  document.getElementById('hdrFill').style.width=pct+'%';
+  document.getElementById('hdrLbl').innerHTML=`<b>${d}</b> / ${t} setova &nbsp;${pct}%`;
+}
+
+// ═══ SESSION TIMER ═══
+function startSes(){
+  if(sesActive)return;
+  sesActive=true;sesStart=Date.now();
+  sesIv=setInterval(()=>{
+    const el=document.getElementById('sesTmr');
+    const s=Math.floor((Date.now()-sesStart)/1000);
+    const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;
+    el.textContent=f2(h)+':'+f2(m)+':'+f2(sc);
+    el.classList.add('on');
+  },1000);
+}
+
+// ═══ BP TABS ═══
+function renderBpTabs(){
+  document.getElementById('bpStrip').innerHTML=Object.keys(DB).map(bp=>{
+    const{d,t}=getBpTotals(bp);const pct=t>0?Math.round(d/t*100):0;
+    return`<button class="bpt${bp===S.bp?' active':''}" onclick="setBp('${bp}')">${BPM[bp].l}${pct>0?`<span class="pp" style="color:var(--ac)">${pct}%</span>`:''}</button>`;
+  }).join('');
+}
+
+// ═══ EXERCISES ═══
+function renderSecBar(){
+  const exs=DB[S.bp];
+  const done=exs.filter((_,i)=>isExDone(S.bp,i)).length;
+  document.getElementById('secBar').innerHTML=`<b>${exs.length}</b> vežbi &nbsp;·&nbsp;<span class="sec-done">${done}/${exs.length} završeno</span>`;
+}
+
+function renderExercises(){
+  document.getElementById('exList').innerHTML=DB[S.bp].map((ex,i)=>{
+    const hid=S.flt!=='sve'&&ex.eq!==S.flt;
+    const done=isExDone(S.bp,i);
+    const open=false;
+    const w=mainWeights[`${S.bp}-${i}`]||'';
+    const dots=[1,2,3].map(d=>`<span class="dd${d<=ex.d?' on':''}"></span>`).join('');
+    const chips=[...Array(ex.sets)].map((_,j)=>{
+      const k=`${S.bp}-${i}-${j}`;
+      return`<div class="sch${mainSets[k]?' done':''}" onclick="tglSet('${S.bp}',${i},${j})" id="s-${S.bp}-${i}-${j}">Set ${j+1}</div>`;
+    }).join('');
+    const etag=ex.eq==='bucice'?'<span class="etag etag-b">Bučice</span>':'<span class="etag etag-k">Kalistenika</span>';
+    return`<div class="ec bp-${S.bp}${hid?' hidden':''}${done?' all-done':''}" id="ec-${S.bp}-${i}">
+<div class="ec-in">
+  <div class="ec-r1">
+    <div class="ec-bar" style="background:${BPM[S.bp].c}"></div>
+    <div class="ec-info">
+      <div class="ec-nl"><div class="ec-name">${ex.n}</div><div class="ec-diff">${dots}</div></div>
+      <div class="ec-tags">${etag}<span class="mtag">${ex.m}</span></div>
+    </div>
+  </div>
+  <div class="ec-r2">
+    <div class="ec-slbl">${ex.sets} ser. × ${ex.reps}</div>
+    <div class="ec-acts">
+      <button class="ec-ab" onclick="tglDesc('${S.bp}',${i})">Opis ▾</button>
+      <button class="ec-ab" onclick="rstEx('${S.bp}',${i})">↺</button>
+    </div>
+  </div>
+  <div class="wt-row">
+    <span class="wt-lbl">⚖</span>
+    <input class="wt-inp" type="number" min="0" step="0.5" placeholder="—" value="${w}" onchange="saveWt('${S.bp}',${i},this.value)">
+    <span class="wt-unit">kg</span>
+  </div>
+  <div class="sets-row">${chips}</div>
+  <div class="ec-desc">📝 ${ex.desc}</div>
+</div></div>`;
+  }).join('');
+}
+
+function fullRender(){
+  renderBpTabs();renderSecBar();renderExercises();updateHeader();
+}
+
+// ═══ ACTIONS ═══
+function setBp(bp){
+  S.bp=bp;fullRender();
+  document.getElementById('exList').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setFlt(f,btn){
+  S.flt=f;
+  document.querySelectorAll('.fc').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSecBar();renderExercises();
+}
+function setRD(s,btn){
+  S.rd=s;save();
+  document.querySelectorAll('.rdc').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function tglSet(bp,i,j){
+  if(!sesActive)startSes();
+  const k=`${bp}-${i}-${j}`;
+  mainSets[k]=!mainSets[k];save();
+  const chip=document.getElementById(`s-${bp}-${i}-${j}`);
+  if(chip){chip.classList.toggle('done',mainSets[k]);chip.classList.add('pop');setTimeout(()=>chip.classList.remove('pop'),260);}
+  const card=document.getElementById(`ec-${bp}-${i}`);
+  if(card)card.classList.toggle('all-done',isExDone(bp,i));
+  updateHeader();renderBpTabs();renderSecBar();
+  try{navigator.vibrate&&navigator.vibrate(25);}catch(e){}
+  if(mainSets[k])openRest(DB[bp][i].n,j+1,false);
+}
+function saveWt(bp,i,v){mainWeights[`${bp}-${i}`]=v?parseFloat(v):undefined;save();}
+function tglDesc(bp,i){
+  const d=document.querySelector(`#ec-${bp}-${i} .ec-desc`);
+  const b=document.querySelector(`#ec-${bp}-${i} .ec-ab`);
+  if(!d)return;
+  d.classList.toggle('open');
+  if(b)b.textContent=d.classList.contains('open')?'Zatvori ▲':'Opis ▾';
+}
+function rstEx(bp,i){
+  for(let j=0;j<DB[bp][i].sets;j++)delete mainSets[`${bp}-${i}-${j}`];
+  save();fullRender();
+}
+function confirmReset(){
+  if(confirm('Poništiti sve setove i resetovati sesiju?')){
+    mainSets={};save();
+    clearInterval(sesIv);sesIv=null;sesActive=false;
+    document.getElementById('sesTmr').textContent='00:00:00';
+    document.getElementById('sesTmr').classList.remove('on');
+    fullRender();
+  }
+}
+
+// ═══ SEARCH ═══
+function doSearch(q){
+  const sq=q.trim().toLowerCase();
+  const sr=document.getElementById('srchRes');
+  const tc=document.getElementById('trenContent');
+  if(!sq){sr.style.display='none';tc.style.display='block';return;}
+  tc.style.display='none';sr.style.display='block';
+  let res=[];
+  Object.keys(DB).forEach(bp=>DB[bp].forEach((ex,i)=>{
+    if(ex.n.toLowerCase().includes(sq)||ex.m.toLowerCase().includes(sq)||BPM[bp].l.toLowerCase().includes(sq))
+      res.push({bp,i,ex});
+  }));
+  if(!res.length){sr.innerHTML='<div class="sr-empty">Nema rezultata</div>';return;}
+  const byBp={};
+  res.forEach(r=>{if(!byBp[r.bp])byBp[r.bp]=[];byBp[r.bp].push(r);});
+  sr.innerHTML=Object.keys(byBp).map(bp=>`
+    <div class="sr-sec">${BPM[bp].l}</div>
+    ${byBp[bp].map(r=>`<div class="sr-item" onclick="goToEx('${r.bp}',${r.i})">
+      <div><div class="sri-name">${r.ex.n}</div><div class="sri-m">${r.ex.m}</div></div>
+      <span class="etag${r.ex.eq==='bucice'?' etag-b':' etag-k'}">${r.ex.eq==='bucice'?'Bučice':'Kali'}</span>
+    </div>`).join('')}
+  `).join('');
+}
+function goToEx(bp,i){
+  S.bp=bp;
+  document.getElementById('srchInp').value='';
+  document.getElementById('srchRes').style.display='none';
+  document.getElementById('trenContent').style.display='block';
+  fullRender();
+  setTimeout(()=>{const el=document.getElementById(`ec-${bp}-${i}`);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},80);
+}
+
+// ═══ PAGES ═══
+function showPg(name,idx){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`pg-${name}`).classList.add('active');
+  document.getElementById(`bn${idx}`).classList.add('active');
+  if(name==='statistike')renderStats();
+  if(name==='plan'){planBack();renderPlanPage();}
+  updatePlanSubHdr();
+}
+
+// ═══ PLAN PAGE ═══
+const DAY_NAMES=['Nedelja','Ponedeljak','Utorak','Sreda','Četvrtak','Petak','Subota'];
+function todayIdx(){
+  const js=new Date().getDay();return js===0?6:js-1;
+}
+
+function renderPlanSel(){
+  document.getElementById('planSel').innerHTML=Object.keys(PLANS).map(pid=>{
+    return`<button class="plc${pid===PS.pid?' active':''}" onclick="setPlan('${pid}')">${PLANS[pid].name}</button>`;
+  }).join('');
+}
+
+function renderPlanHero(){
+  const plan=PLANS[PS.pid];
+  const{d,t}=getPlanTotals(PS.pid);
+  const pct=t>0?Math.round(d/t*100):0;
+  document.getElementById('planHero').innerHTML=`
+<div class="plan-hero">
+  <div class="ph-top">
+    <div class="ph-name">${plan.name}</div>
+    <div class="ph-badge">${plan.freq}</div>
+  </div>
+  <div class="ph-desc">${plan.desc}</div>
+  <div class="ph-prog">
+    <div class="ph-bar"><div class="ph-fill" style="width:${pct}%"></div></div>
+    <div class="ph-pct">${pct}%</div>
+    <div class="ph-nums">${d}/${t} setova</div>
+  </div>
+</div>`;
+}
+
+function renderDayCards(){
+  const plan=PLANS[PS.pid];
+  const tdi=todayIdx();
+  document.getElementById('dayCards').innerHTML=plan.days.map((day,di)=>{
+    if(day.rest){
+      return`<div class="day-card rest-day${di===tdi?' today':''}">
+<div class="dc-inner">
+  <div class="dc-top">
+    <div class="dc-day-col">
+      <div class="dc-abbr">${day.abbr}</div>
+    </div>
+    <div class="dc-info">
+      <div class="dc-focus-row">
+        <div class="dc-focus" style="color:var(--m2)">${day.focus}</div>
+        ${di===tdi?'<div class="dc-today-badge">Danas</div>':''}
+      </div>
+      <div class="rest-label">Odmor & Oporavak</div>
+    </div>
+  </div>
+</div></div>`;
+    }
+    const{d,t}=getPlanDayTotals(PS.pid,di);
+    const pct=t>0?Math.round(d/t*100):0;
+    const allDone=d===t&&t>0;
+    const muscles=day.muscles.map(m=>`<span class="mchip" style="background:${MC[m]||'var(--m2)'}22;color:${MC[m]||'var(--m2)'};border:1px solid ${MC[m]||'var(--m2)'}33">${m}</span>`).join('');
+    return`<div class="day-card${di===tdi?' today':''}${allDone?' all-done':''}" onclick="openPlanDay(${di})">
+<div class="dc-inner">
+  <div class="dc-top">
+    <div class="dc-day-col">
+      <div class="dc-abbr">${day.abbr}</div>
+      <div class="dc-num">${day.exs.length} vežbi</div>
+    </div>
+    <div class="dc-info">
+      <div class="dc-focus-row">
+        <div class="dc-focus" style="color:${day.color}">${day.focus}</div>
+        ${di===tdi?'<div class="dc-today-badge">Danas</div>':''}
+      </div>
+      <div class="dc-muscles">${muscles}</div>
+      <div class="dc-prog-row">
+        <div class="dc-prog-bar"><div class="dc-prog-fill" style="width:${pct}%;background:${day.color}"></div></div>
+        <div class="dc-prog-nums${allDone?' done-all':''}">${d}/${t}</div>
+      </div>
+    </div>
+    <div class="dc-chevron">›</div>
+  </div>
+</div></div>`;
+  }).join('');
+}
+
+function renderPlanPage(){
+  renderPlanSel();renderPlanHero();renderDayCards();
+}
+
+function setPlan(pid){
+  PS.pid=pid;save();
+  document.querySelectorAll('.plc').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderPlanHero();renderDayCards();
+}
+
+function openPlanDay(di){
+  PS.dayIdx=di;PS.view='day';
+  document.getElementById('planWeekView').style.display='none';
+  document.getElementById('planDayView').style.display='block';
+  document.getElementById('planSubHdr').classList.add('show');
+  renderPlanDayView();
+}
+
+function planBack(){
+  PS.view='weeks';PS.dayIdx=null;
+  document.getElementById('planWeekView').style.display='block';
+  document.getElementById('planDayView').style.display='none';
+  document.getElementById('planSubHdr').classList.remove('show');
+  renderPlanHero();renderDayCards();
+}
+
+function updatePlanSubHdr(){
+  if(PS.view!=='day'||PS.dayIdx===null)return;
+  const day=PLANS[PS.pid].days[PS.dayIdx];
+  const{d,t}=getPlanDayTotals(PS.pid,PS.dayIdx);
+  const pct=t>0?Math.round(d/t*100):0;
+  document.getElementById('subHdrTitle').textContent=`${day.day} — ${day.focus}`;
+  document.getElementById('subHdrFill').style.width=pct+'%';
+  document.getElementById('subHdrFill').style.background=day.color;
+  document.getElementById('subHdrPct').textContent=pct+'%';
+}
+
+function renderPlanDayView(){
+  const day=PLANS[PS.pid].days[PS.dayIdx];
+  const{d,t}=getPlanDayTotals(PS.pid,PS.dayIdx);
+  const pct=t>0?Math.round(d/t*100):0;
+  updatePlanSubHdr();
+  const muscles=day.muscles.map(m=>`<span class="mchip" style="background:${MC[m]||'var(--m2)'}22;color:${MC[m]||'var(--m2)'};border:1px solid ${MC[m]||'var(--m2)'}33">${m}</span>`).join('');
+  document.getElementById('pdHeader').innerHTML=`
+<div class="pd-muscles">${muscles}</div>
+<div class="pd-prog-row">
+  <div class="pd-prog-bar"><div class="pd-prog-fill" style="width:${pct}%;background:${day.color}"></div></div>
+  <div class="pd-prog-lbl">${d} / ${t} setova &nbsp; ${pct}%</div>
+</div>`;
+  document.getElementById('pdExList').innerHTML=day.exs.map((ref,ei)=>{
+    const ex=DB[ref.bp][ref.i];
+    if(!ex)return'';
+    const done=isPlanExDone(PS.pid,PS.dayIdx,ei);
+    const bpColor=BPM[ref.bp].c;
+    const w=pWeights[`${PS.pid}-${PS.dayIdx}-${ei}`]||'';
+    const dots=[1,2,3].map(d=>`<span class="dd${d<=ex.d?' on':''}"></span>`).join('');
+    const chips=[...Array(ref.sets)].map((_,si)=>{
+      const k=`${PS.pid}-${PS.dayIdx}-${ei}-${si}`;
+      return`<div class="sch${pSets[k]?' done':''}" onclick="tglPlanSet(${ei},${si})" id="ps-${PS.pid}-${PS.dayIdx}-${ei}-${si}">Set ${si+1}</div>`;
+    }).join('');
+    const etag=ex.eq==='bucice'?'<span class="etag etag-b">Bučice</span>':'<span class="etag etag-k">Kalistenika</span>';
+    return`<div class="ec bp-${ref.bp}${done?' all-done':''}" id="pec-${ei}">
+<div class="ec-in">
+  <div class="ec-r1">
+    <div class="ec-bar" style="background:${bpColor}"></div>
+    <div class="ec-info">
+      <div class="ec-nl"><div class="ec-name">${ex.n}</div><div class="ec-diff">${dots}</div></div>
+      <div class="ec-tags">${etag}<span class="mtag">${ex.m}</span></div>
+    </div>
+  </div>
+  <div class="ec-r2">
+    <div class="ec-slbl">${ref.sets} ser. × ${ref.reps}</div>
+    <div class="ec-acts">
+      <button class="ec-ab" onclick="tglPlanDesc(${ei})">Opis ▾</button>
+      <button class="ec-ab" onclick="rstPlanEx(${ei})">↺</button>
+    </div>
+  </div>
+  <div class="wt-row">
+    <span class="wt-lbl">⚖</span>
+    <input class="wt-inp" type="number" min="0" step="0.5" placeholder="—" value="${w}" onchange="savePlanWt(${ei},this.value)">
+    <span class="wt-unit">kg</span>
+  </div>
+  <div class="sets-row">${chips}</div>
+  <div class="ec-desc">📝 ${ex.desc}</div>
+</div></div>`;
+  }).join('');
+}
+
+function tglPlanSet(ei,si){
+  if(!sesActive)startSes();
+  const k=`${PS.pid}-${PS.dayIdx}-${ei}-${si}`;
+  pSets[k]=!pSets[k];save();
+  const chip=document.getElementById(`ps-${k}`);
+  if(chip){chip.classList.toggle('done',pSets[k]);chip.classList.add('pop');setTimeout(()=>chip.classList.remove('pop'),260);}
+  const done=isPlanExDone(PS.pid,PS.dayIdx,ei);
+  const card=document.getElementById(`pec-${ei}`);
+  if(card)card.classList.toggle('all-done',done);
+  updatePlanSubHdr();
+  renderPlanHero();
+  try{navigator.vibrate&&navigator.vibrate(25);}catch(e){}
+  const day=PLANS[PS.pid].days[PS.dayIdx];
+  const ex=DB[day.exs[ei].bp][day.exs[ei].i];
+  if(pSets[k])openRest(ex.n,si+1,false);
+}
+function savePlanWt(ei,v){pWeights[`${PS.pid}-${PS.dayIdx}-${ei}`]=v?parseFloat(v):undefined;save();}
+function tglPlanDesc(ei){
+  const d=document.querySelector(`#pec-${ei} .ec-desc`);
+  const b=document.querySelector(`#pec-${ei} .ec-ab`);
+  if(!d)return;
+  d.classList.toggle('open');
+  if(b)b.textContent=d.classList.contains('open')?'Zatvori ▲':'Opis ▾';
+}
+function rstPlanEx(ei){
+  const ref=PLANS[PS.pid].days[PS.dayIdx].exs[ei];
+  for(let si=0;si<ref.sets;si++)delete pSets[`${PS.pid}-${PS.dayIdx}-${ei}-${si}`];
+  save();renderPlanDayView();
+}
+
+// ═══ STATS ═══
+function renderStats(){
+  const{d,t}=getTotals();
+  const exDone=Object.keys(DB).reduce((a,bp)=>a+DB[bp].filter((_,i)=>isExDone(bp,i)).length,0);
+  const exTotal=Object.keys(DB).reduce((a,bp)=>a+DB[bp].length,0);
+  const vol=getVolume();
+  const sEl=Math.floor((Date.now()-sesStart)/1000);
+  const sh=Math.floor(sEl/3600),sm=Math.floor((sEl%3600)/60),ss=sEl%60;
+  const sesStr=sesActive?f2(sh)+':'+f2(sm)+':'+f2(ss):'—';
+  // Plan progress
+  const planProgressRows=Object.keys(PLANS).map(pid=>{
+    const{d:pd,t:pt}=getPlanTotals(pid);
+    const pct=pt>0?Math.round(pd/pt*100):0;
+    return`<div class="ms-row">
+      <div class="ms-nm" style="color:var(--ac)">${PLANS[pid].name.split('/')[0].trim()}</div>
+      <div class="ms-trk"><div class="ms-fill" style="width:${pct}%;background:var(--ac)"></div></div>
+      <div class="ms-pct">${pct}%</div>
+    </div>`;
+  }).join('');
+  document.getElementById('statsPg').innerHTML=`
+<div class="sh">
+  <div class="sh-ttl">Današnja sesija</div>
+  <div class="s-grid">
+    <div class="sc"><div class="sv ac">${sesStr}</div><div class="sk">Trajanje</div></div>
+    <div class="sc"><div class="sv">${d}<span style="font-size:.9rem;color:var(--m2)">/${t}</span></div><div class="sk">Setovi</div></div>
+    <div class="sc"><div class="sv">${exDone}<span style="font-size:.9rem;color:var(--m2)">/${exTotal}</span></div><div class="sk">Vežbe</div></div>
+    <div class="sc"><div class="sv ac">${t>0?Math.round(d/t*100):0}%</div><div class="sk">Kompletnost</div></div>
+  </div>
+</div>
+${vol>0?`<div class="vol-card"><div class="vc-ttl">Ukupni volumen (uneti setovi × težina)</div><div><span class="vc-num">${vol.toLocaleString('sr')}</span><span class="vc-unit">kg</span></div><div class="vc-hint">Samo vežbe gde je uneta težina</div></div>`:''}
+<div class="ms-sec">
+  <div class="ms-ttl">Slobodni trening — po mišićnoj grupi</div>
+  ${Object.keys(DB).map(bp=>{
+    const{d:bd,t:bt}=getBpTotals(bp);const pct=bt>0?Math.round(bd/bt*100):0;
+    return`<div class="ms-row">
+      <div class="ms-nm" style="color:${BPM[bp].c}">${BPM[bp].l}</div>
+      <div class="ms-trk"><div class="ms-fill" style="width:${pct}%;background:${BPM[bp].c}"></div></div>
+      <div class="ms-pct">${pct}%</div>
+    </div>`;
+  }).join('')}
+</div>
+<div class="ms-sec">
+  <div class="ms-ttl">Planovi — ukupni napredak</div>
+  ${planProgressRows}
+</div>`;
+}
+
+// ═══ REST TIMER ═══
+const RS={total:60,remain:60,iv:null,open:false};
+const RSC=440;
+function openRest(exName,setNum,manual){
+  if(RS.open&&!manual)return;
+  clearInterval(RS.iv);
+  RS.total=S.rd;RS.remain=S.rd;
+  document.getElementById('rsEx').textContent=exName?`${exName} — Set ${setNum} ✓`:'Ručni tajmer odmora';
+  rsUpd();
+  document.getElementById('shBg').classList.add('open');
+  document.getElementById('rsSheet').classList.add('open');
+  RS.open=true;
+  RS.iv=setInterval(()=>{RS.remain--;rsUpd();if(RS.remain<=0){clearInterval(RS.iv);rsFinish();}},1000);
+}
+function rsUpd(){
+  document.getElementById('rsNum').textContent=fmtS(RS.remain);
+  const p=RS.total>0?RS.remain/RS.total:0;
+  document.getElementById('rsRing').style.strokeDashoffset=RSC*(1-p);
+}
+function rsFinish(){skipRest();try{navigator.vibrate&&navigator.vibrate([200,80,200,80,300]);}catch(e){}beep();}
+function skipRest(){
+  clearInterval(RS.iv);RS.open=false;
+  document.getElementById('shBg').classList.remove('open');
+  document.getElementById('rsSheet').classList.remove('open');
+}
+function adjRest(s){RS.remain=Math.max(5,Math.min(600,RS.remain+s));RS.total=Math.max(RS.total,RS.remain);rsUpd();}
+function beep(){
+  try{
+    const ac=new(window.AudioContext||window.webkitAudioContext)();
+    [0,.15,.3].forEach(t=>{
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.connect(g);g.connect(ac.destination);
+      o.frequency.value=t===.3?660:880;
+      g.gain.setValueAtTime(.3,ac.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.18);
+      o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.2);
+    });
+  }catch(e){}
+}
+
+// ═══ MAIN TIMER ═══
+const TP={total:0,remain:0,run:false,iv:null};
+const TPC=610;
+function tpUpd(){
+  document.getElementById('tpNum').textContent=fmtS(TP.remain);
+  document.getElementById('tpRing').style.strokeDashoffset=TPC*(TP.total>0?1-TP.remain/TP.total:1);
+}
+function tpSet(s,btn){
+  if(TP.run)return;
+  document.querySelectorAll('.tp-p').forEach(b=>b.classList.remove('sel'));
+  if(btn)btn.classList.add('sel');
+  TP.total=s;TP.remain=s;
+  document.getElementById('tpSub').textContent=s+'s';
+  tpUpd();
+}
+function tpCustSet(){const v=parseInt(document.getElementById('tpCust').value);if(v>0)tpSet(v,null);}
+function tpToggle(){
+  if(!TP.total)return;
+  TP.run=!TP.run;
+  document.getElementById('tpSBtn').textContent=TP.run?'Pauza':'Nastavi';
+  if(TP.run){
+    TP.iv=setInterval(()=>{
+      if(TP.remain<=0){clearInterval(TP.iv);TP.run=false;document.getElementById('tpSBtn').textContent='Kreni';document.getElementById('tpSub').textContent='Gotovo!';beep();try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}return;}
+      TP.remain--;tpUpd();
+      if(TP.remain<=3)document.getElementById('tpSub').textContent='...'+TP.remain;
+    },1000);
+  }else clearInterval(TP.iv);
+}
+function tpReset(){
+  clearInterval(TP.iv);TP.run=false;TP.remain=TP.total;
+  document.getElementById('tpSBtn').textContent='Kreni';
+  document.getElementById('tpSub').textContent=TP.total?TP.total+'s':'odaberi trajanje';
+  document.querySelectorAll('.tp-p').forEach(b=>b.classList.remove('sel'));
+  tpUpd();
+}
+
+// ═══ SWIPE ═══
+let swX=0;
+document.addEventListener('touchstart',e=>swX=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!document.getElementById('pg-trening').classList.contains('active'))return;
+  if(document.getElementById('rsSheet').classList.contains('open'))return;
+  const dx=swX-e.changedTouches[0].clientX;
+  if(Math.abs(dx)<55)return;
+  const bps=Object.keys(DB),ci=bps.indexOf(S.bp);
+  if(dx>0&&ci<bps.length-1)setBp(bps[ci+1]);
+  else if(dx<0&&ci>0)setBp(bps[ci-1]);
+},{passive:true});
+
+// ═══ INIT ═══
+fullRender();
+renderPlanPage();
+</script>
+</body>
+</html>
